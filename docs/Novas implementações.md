@@ -6,26 +6,26 @@ Levantamento das próximas melhorias da API, com a situação atual no código, 
 
 ## Visão geral
 
-| # | Melhoria | Categoria | Tamanho | Prioridade |
-|---|---|---|---|---|
-| 1 | Corrida no `findOrCreate` de empresa | Concorrência | P | Alta |
-| 2 | `NODE_ENV=production` | Produção | P | Alta |
-| 3 | Lock otimista no `PATCH` | Concorrência | M | Alta |
-| 4 | Idempotência nos POSTs | Confiabilidade | M | Alta |
-| 5 | Autenticação JWT | Segurança | M/G | Alta |
-| 6 | Versionamento (`/api/v1`) | Contrato | P | Média (junto com o JWT) |
-| 7 | Fuso configurável | Tempo | M | Média |
-| 8 | Preparação para produção | Produção | G | Média |
-| 9 | OpenAPI a partir dos schemas Zod | Contrato | P/M | Média |
-| 10 | Tipo de domínio desacoplado do Prisma | Arquitetura | M | Média |
-| 11 | Cobertura de testes | Testes | M | Média |
-| 12 | Contexto da requisição | Arquitetura | P | Baixa |
-| 13 | Rate limit e limite do body | Segurança | P | Baixa |
-| 14 | Escala da listagem | Desempenho | M | Baixa |
-| 15 | Testes em paralelo | Testes | P/M | Baixa |
-| — | Organização por módulos | Arquitetura | M | Só se surgir outro domínio |
-| — | Cache com Redis | Desempenho | — | Não recomendado |
-| — | Tela de login | Front | — | Fora deste repositório |
+| #   | Melhoria                              | Categoria      | Tamanho | Prioridade                 |
+| --- | ------------------------------------- | -------------- | ------- | -------------------------- |
+| 1   | Corrida no `findOrCreate` de empresa  | Concorrência   | P       | Alta                       |
+| 2   | `NODE_ENV=production`                 | Produção       | P       | Alta                       |
+| 3   | Lock otimista no `PATCH`              | Concorrência   | M       | Alta                       |
+| 4   | Idempotência nos POSTs                | Confiabilidade | M       | Alta                       |
+| 5   | Autenticação JWT                      | Segurança      | M/G     | Alta                       |
+| 6   | Versionamento (`/api/v1`)             | Contrato       | P       | Média (junto com o JWT)    |
+| 7   | Fuso configurável                     | Tempo          | M       | Média                      |
+| 8   | Preparação para produção              | Produção       | G       | Média                      |
+| 9   | OpenAPI a partir dos schemas Zod      | Contrato       | P/M     | Média                      |
+| 10  | Tipo de domínio desacoplado do Prisma | Arquitetura    | M       | Média                      |
+| 11  | Cobertura de testes                   | Testes         | M       | Média                      |
+| 12  | Contexto da requisição                | Arquitetura    | P       | Baixa                      |
+| 13  | Rate limit e limite do body           | Segurança      | P       | Baixa                      |
+| 14  | Escala da listagem                    | Desempenho     | M       | Baixa                      |
+| 15  | Testes em paralelo                    | Testes         | P/M     | Baixa                      |
+| —   | Organização por módulos               | Arquitetura    | M       | Só se surgir outro domínio |
+| —   | Cache com Redis                       | Desempenho     | —       | Não recomendado            |
+| —   | Tela de login                         | Front          | —       | Fora deste repositório     |
 
 ## Ordem sugerida
 
@@ -242,12 +242,3 @@ O board calcula os alertas a partir do `now` e muda conforme o usuário (visibil
 **Proposta:** um schema do Postgres por worker do Vitest, com as migrations aplicadas no `global-setup`.
 
 **Tamanho:** P/M.
-
-
-
-
-
-
-
-
-
