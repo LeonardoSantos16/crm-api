@@ -62,6 +62,8 @@ A interface (Kanban, busca, filtros e detalhe) fica no repositório [`crm-dashbo
 
    A API sobe em `http://localhost:3333`. Para verificar: `GET /health`.
 
+   Fora de produção, a documentação fica em `http://localhost:3333/swagger` e a especificação OpenAPI em `/openapi.json`. Nas rotas de oportunidades, informe o `X-User-Id` pelo botão **Authorize**.
+
 ## Como testar
 
 Os testes de integração usam o banco definido em `DATABASE_URL_TEST`, separado do banco de desenvolvimento. As migrations são aplicadas automaticamente antes da suíte.
