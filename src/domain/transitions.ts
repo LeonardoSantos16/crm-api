@@ -5,16 +5,21 @@ import {
   type Stage,
 } from "./stages.ts";
 
-export type MoveBlockReason =
-  | "FINAL_STAGE"
-  | "SAME_STAGE"
-  | "USE_LOSE_ACTION"
-  | "NO_RETURN_TO_FIRST_CONTACT"
-  | "ONLY_FROM_FORECAST"
-  | "RETURN_NOT_ALLOWED"
-  | "ONE_STEP_AT_A_TIME";
+export const MOVE_BLOCK_REASONS = [
+  "FINAL_STAGE",
+  "SAME_STAGE",
+  "USE_LOSE_ACTION",
+  "NO_RETURN_TO_FIRST_CONTACT",
+  "ONLY_FROM_FORECAST",
+  "RETURN_NOT_ALLOWED",
+  "ONE_STEP_AT_A_TIME",
+] as const;
 
-export type MissingField = "estimatedValue" | "items";
+export type MoveBlockReason = (typeof MOVE_BLOCK_REASONS)[number];
+
+export const MISSING_FIELDS = ["estimatedValue", "items"] as const;
+
+export type MissingField = (typeof MISSING_FIELDS)[number];
 
 export type TransitionResult =
   | { allowed: true; missing?: MissingField[] }
